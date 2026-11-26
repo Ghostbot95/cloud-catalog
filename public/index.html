@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Enterprise Cloud Service Catalog and API status portal.">
+  <title>Enterprise Cloud Service Catalog</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --surface: #ffffff;
+      --page: #f3f6fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    header {
+      padding: 24px clamp(20px, 7vw, 100px);
+      color: white;
+      background: linear-gradient(115deg, #10233f, #183c68);
+    }
+    .brand {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    header h1 { margin: 0; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.5px; }
+    header p { margin: 8px 0 0; color: #c6d5e8; font-size: 14px; }
+    main {
+      width: min(1050px, calc(100% - 36px));
+      margin: 58px auto;
+    }
+    .panel {
+      padding: clamp(24px, 5vw, 52px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(16, 35, 63, .07);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    h2 { margin: 0 0 14px; font-size: clamp(27px, 4vw, 38px); letter-spacing: -1px; }
+    .intro { max-width: 720px; margin: 0; color: var(--muted); line-height: 1.7; }
+    .student {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 34px;
+      margin: 30px 0;
+      padding: 18px 20px;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+    }
+    .student span { color: #334155; font-size: 14px; }
+    .student strong { color: #10233f; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfdff;
+    }
+    .card h3 { margin: 0 0 10px; font-size: 18px; }
+    .card p { min-height: 48px; margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 17px;
+      border-radius: 7px;
+      background: var(--blue);
+      color: white;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .button:hover { background: var(--blue-dark); transform: translateY(-1px); }
+    .button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    footer { padding: 24px 16px 34px; color: var(--muted); text-align: center; font-size: 13px; }
+    @media (max-width: 650px) {
+      main { margin: 28px auto; }
+      .cards { grid-template-columns: 1fr; }
+      .card p { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Enterprise Cloud Service Catalog</h1>
+      <p>Cloud infrastructure, platform services and system information</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <p class="eyebrow">Cloud service management</p>
+      <h2>Explore the cloud catalog</h2>
+      <p class="intro">
+        Browse the available enterprise cloud services and inspect the
+        application health information through the REST API endpoints below.
+      </p>
+
+      <div class="student" aria-label="Student details">
+        <span><strong>Student Name:</strong> Rohan Tank</span>
+        <span><strong>Roll Number:</strong> 2648063</span>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Cloud services</h3>
+          <p>View service identifiers, service names, categories and pricing models.</p>
+          <a class="button" href="/services.html">View cloud services</a>
+        </article>
+        <article class="card">
+          <h3>System status</h3>
+          <p>Check the operational status, developer details and deployment environment.</p>
+          <a class="button" href="/status.html">Check system status</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>Enterprise Cloud Service Catalog · Node.js and Express</footer>
+</body>
+</html>

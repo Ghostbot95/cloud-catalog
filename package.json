@@ -1,0 +1,20 @@
+{
+  "name": "cloud-catalog",
+  "version": "1.0.0",
+  "description": "Enterprise Cloud Service Catalog using Node.js and Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "cloud",
+    "catalog"
+  ],
+  "author": "Rohan Rajesh Tank",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

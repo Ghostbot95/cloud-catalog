@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Application health and deployment status.">
+  <title>System Status | Enterprise Cloud Service Catalog</title>
+  <style>
+    :root{--navy:#10233f;--navy2:#183c68;--blue:#2563eb;--blue2:#1d4ed8;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--page:#f3f6fb;--green:#15803d;--green-bg:#dcfce7}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+    header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:22px clamp(20px,7vw,100px)}
+    .head-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand h1{font-size:22px;margin:0}.brand p{margin:6px 0 0;color:#c6d5e8;font-size:13px}
+    .back{color:#fff;text-decoration:none;border:1px solid #7892b4;border-radius:7px;padding:10px 14px;font-size:13px}.back:hover{background:#ffffff18}
+    main{width:min(1050px,calc(100% - 36px));margin:42px auto 64px}
+    .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+    .eyebrow{margin:0 0 9px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    h2{margin:0;font-size:clamp(27px,4vw,36px);letter-spacing:-.8px}.sub{color:var(--muted);margin:9px 0 0;line-height:1.6}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap}
+    button{border:0;border-radius:7px;padding:11px 15px;font-weight:700;font-size:13px;cursor:pointer}
+    .primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue2)}.secondary{background:#e8eef7;color:#183451}.secondary:hover{background:#dce6f3}
+    button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+    .hero{background:#fff;border:1px solid var(--line);border-radius:15px;padding:30px;box-shadow:0 10px 30px #10233f09}
+    .health{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+    .pulse{width:13px;height:13px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 6px #dcfce7}
+    .health h3{margin:0;font-size:23px}.health p{margin:6px 0 0;color:var(--muted);font-size:14px}
+    .status-pill{margin-left:auto;padding:8px 13px;border-radius:30px;background:var(--green-bg);color:var(--green);font-size:12px;font-weight:800}
+    .details{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}
+    .detail{padding:20px;background:#f8fafc;border:1px solid var(--line);border-radius:11px}
+    .detail small{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}.detail strong{font-size:16px;overflow-wrap:anywhere}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin-top:20px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel h3{margin:0;font-size:16px}
+    pre{margin:16px 0 0;padding:20px;background:#101d32;color:#d7e7ff;border-radius:9px;overflow:auto;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+    .hidden{display:none}.error{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;padding:13px;border-radius:9px}
+    .note{margin-top:18px;color:var(--muted);font-size:12px;line-height:1.6}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+    @media(max-width:680px){.details{grid-template-columns:1fr}.status-pill{margin-left:0}.hero{padding:22px}}
+  </style>
+</head>
+<body>
+  <header><div class="head-inner">
+    <div class="brand"><h1>Enterprise Cloud Service Catalog</h1><p>Cloud infrastructure, platform services and system information</p></div>
+    <a class="back" href="/">← Back to home</a>
+  </div></header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">Application monitoring / API 02</p><h2>System status</h2>
+        <p class="sub">Current health metadata reported by the Cloud Service Catalog application.</p></div>
+      <div class="toolbar">
+        <button class="secondary" id="refreshBtn" type="button">↻ Refresh status</button>
+        <button class="primary" id="toggleJson" type="button" aria-expanded="false">View JSON</button>
+      </div>
+    </section>
+
+    <section class="hero" aria-live="polite">
+      <div class="health">
+        <span class="pulse" id="pulse" aria-hidden="true"></span>
+        <div><h3 id="statusTitle">Operational</h3><p id="statusMessage">The application status endpoint is responding.</p></div>
+        <span class="status-pill" id="statusPill">OPERATIONAL</span>
+      </div>
+      <div class="details">
+        <div class="detail"><small>Application status</small><strong id="statusValue">Operational</strong></div>
+        <div class="detail"><small>Developer</small><strong id="developerValue">Rohan Rajesh Tank</strong></div>
+        <div class="detail"><small>Environment</small><strong id="environmentValue">Cloud PaaS</strong></div>
+      </div>
+      <p class="note">This page displays the metadata returned by <strong>GET /api/status</strong>. Use “View JSON” to inspect the exact API response.</p>
+    </section>
+
+    <section class="panel hidden" id="jsonPanel">
+      <div class="panel-head"><h3>Raw API response</h3><span class="badge" style="padding:6px 10px;border-radius:20px;background:#eaf1ff;color:#2454a6;font-size:11px;font-weight:800">GET /api/status</span></div>
+      <pre id="jsonOutput">Loading JSON response…</pre>
+    </section>
+  </main>
+  <footer>Enterprise Cloud Service Catalog · System health endpoint</footer>
+  <script>
+    const panel=document.getElementById("jsonPanel"),output=document.getElementById("jsonOutput");
+    const toggle=document.getElementById("toggleJson");
+    function safe(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    async function load(){
+      try{
+        const response=await fetch("/api/status");
+        if(!response.ok) throw new Error("API returned HTTP "+response.status);
+        const data=await response.json();
+        document.getElementById("statusTitle").textContent=data.status;
+        document.getElementById("statusValue").textContent=data.status;
+        document.getElementById("developerValue").textContent=data.developer;
+        document.getElementById("environmentValue").textContent=data.environment;
+        const operational=String(data.status).toLowerCase()==="operational";
+        document.getElementById("statusPill").textContent=operational?"OPERATIONAL":"CHECK STATUS";
+        document.getElementById("statusMessage").textContent=operational?"The application status endpoint is responding.":"The application returned a non-operational status.";
+        document.getElementById("pulse").style.background=operational?"#16a34a":"#dc2626";
+        document.getElementById("pulse").style.boxShadow=operational?"0 0 0 6px #dcfce7":"0 0 0 6px #fee2e2";
+        document.getElementById("statusPill").style.background=operational?"#dcfce7":"#fee2e2";
+        document.getElementById("statusPill").style.color=operational?"#15803d":"#b91c1c";
+        output.textContent=JSON.stringify(data,null,2);
+      }catch(error){
+        document.getElementById("statusTitle").textContent="Unable to retrieve status";
+        document.getElementById("statusMessage").textContent=error.message;
+        document.getElementById("statusPill").textContent="UNAVAILABLE";
+        document.getElementById("pulse").style.background="#dc2626";
+        output.textContent="Unable to retrieve JSON: "+error.message;
+      }
+    }
+    toggle.addEventListener("click",()=>{
+      const opening=panel.classList.contains("hidden");
+      panel.classList.toggle("hidden",!opening);
+      toggle.textContent=opening?"Hide JSON":"View JSON";
+      toggle.setAttribute("aria-expanded",String(opening));
+    });
+    document.getElementById("refreshBtn").addEventListener("click",load);
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+CLOUD CATALOG - QUICK START
+
+1. Install Node.js (LTS) from https://nodejs.org/
+2. Extract this folder somewhere convenient.
+3. Open the cloud-catalog folder in VS Code.
+4. Open Terminal > New Terminal.
+5. Run: npm install
+6. Run: npm start
+7. Open http://localhost:8080/
+8. Test http://localhost:8080/api/services
+9. Test http://localhost:8080/api/status
+
+IMPORTANT:
+Replace YOUR_ROLL_NUMBER in public/index.html with your actual university roll number before publishing.
+
+The project is prepared locally. GitHub authentication and Vercel account authorization must be completed by you when prompted.

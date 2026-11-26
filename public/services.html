@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore the Enterprise Cloud Service Catalog.">
+  <title>Cloud Services | Enterprise Cloud Service Catalog</title>
+  <style>
+    :root{--navy:#10233f;--navy2:#183c68;--blue:#2563eb;--blue2:#1d4ed8;--ink:#172033;--muted:#64748b;--line:#e2e8f0;--page:#f3f6fb;--white:#fff;--green:#15803d}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}
+    header{background:linear-gradient(115deg,var(--navy),var(--navy2));color:#fff;padding:22px clamp(20px,7vw,100px)}
+    .head-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .brand h1{font-size:22px;margin:0}.brand p{margin:6px 0 0;color:#c6d5e8;font-size:13px}
+    .back{color:#fff;text-decoration:none;border:1px solid #7892b4;border-radius:7px;padding:10px 14px;font-size:13px}.back:hover{background:#ffffff18}
+    main{width:min(1120px,calc(100% - 36px));margin:42px auto 64px}
+    .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+    .eyebrow{margin:0 0 9px;color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+    h2{margin:0;font-size:clamp(27px,4vw,36px);letter-spacing:-.8px}.sub{color:var(--muted);margin:9px 0 0;line-height:1.6}
+    .toolbar{display:flex;gap:9px;flex-wrap:wrap}
+    button{border:0;border-radius:7px;padding:11px 15px;font-weight:700;font-size:13px;cursor:pointer}
+    .primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue2)}.secondary{background:#e8eef7;color:#183451}.secondary:hover{background:#dce6f3}
+    button:focus-visible,a:focus-visible{outline:3px solid #93c5fd;outline-offset:3px}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:25px 0}
+    .metric{background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px 19px}
+    .metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.metric strong{font-size:22px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+    .service{background:#fff;border:1px solid var(--line);border-radius:13px;padding:23px;box-shadow:0 8px 24px #10233f08}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px}.service h3{margin:0;font-size:19px}
+    .badge{padding:6px 10px;border-radius:20px;background:#eaf1ff;color:#2454a6;font-size:11px;font-weight:800;white-space:nowrap}
+    .service p{color:var(--muted);font-size:14px;line-height:1.6;margin:14px 0 20px}
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:15px;border-top:1px solid var(--line)}
+    .meta small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.meta strong{font-size:13px}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:22px;margin-top:20px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.panel h3{margin:0;font-size:16px}
+    pre{margin:16px 0 0;padding:20px;background:#101d32;color:#d7e7ff;border-radius:9px;overflow:auto;font-size:13px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+    .hidden{display:none}.error{color:#991b1b;background:#fef2f2;border:1px solid #fecaca;padding:13px;border-radius:9px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
+    @media(max-width:680px){.grid,.summary{grid-template-columns:1fr}.meta{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header><div class="head-inner">
+    <div class="brand"><h1>Enterprise Cloud Service Catalog</h1><p>Cloud infrastructure, platform services and system information</p></div>
+    <a class="back" href="/">← Back to home</a>
+  </div></header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">Service directory / API 01</p><h2>Available cloud services</h2>
+        <p class="sub">Explore the services in this catalog, including their categories and pricing models.</p></div>
+      <div class="toolbar">
+        <button class="secondary" id="refreshBtn" type="button">↻ Refresh data</button>
+        <button class="primary" id="toggleJson" type="button" aria-expanded="false">View JSON</button>
+      </div>
+    </section>
+    <section class="summary" aria-label="Catalog summary">
+      <div class="metric"><small>Catalog entries</small><strong id="count">4</strong></div>
+      <div class="metric"><small>Service categories</small><strong>2</strong></div>
+      <div class="metric"><small>Data source</small><strong style="font-size:16px">REST API</strong></div>
+    </section>
+    <section id="serviceGrid" class="grid" aria-live="polite">
+      <article class="service"><div class="top"><h3>Amazon EC2</h3><span class="badge">IaaS</span></div><p>Scalable virtual compute infrastructure for hosting applications and workloads.</p><div class="meta"><div><small>Service ID</small><strong>1</strong></div><div><small>Pricing model</small><strong>Pay-as-you-go</strong></div></div></article>
+      <article class="service"><div class="top"><h3>AWS Lambda</h3><span class="badge">PaaS</span></div><p>Event-driven serverless compute that runs code without managing servers.</p><div class="meta"><div><small>Service ID</small><strong>2</strong></div><div><small>Pricing model</small><strong>Pay-per-request</strong></div></div></article>
+      <article class="service"><div class="top"><h3>Amazon S3</h3><span class="badge">IaaS</span></div><p>Object storage for storing and retrieving data at scale.</p><div class="meta"><div><small>Service ID</small><strong>3</strong></div><div><small>Pricing model</small><strong>Pay-per-GB stored</strong></div></div></article>
+      <article class="service"><div class="top"><h3>Google Cloud Run</h3><span class="badge">PaaS</span></div><p>Managed platform for deploying and scaling containerized applications.</p><div class="meta"><div><small>Service ID</small><strong>4</strong></div><div><small>Pricing model</small><strong>Pay-per-use</strong></div></div></article>
+    </section>
+    <section class="panel hidden" id="jsonPanel">
+      <div class="panel-head"><h3>Raw API response</h3><span class="badge">GET /api/services</span></div>
+      <pre id="jsonOutput">Loading JSON response…</pre>
+    </section>
+  </main>
+  <footer>Enterprise Cloud Service Catalog · Cloud services endpoint</footer>
+  <script>
+    const descriptions={
+      "Amazon EC2":"Scalable virtual compute infrastructure for hosting applications and workloads.",
+      "AWS Lambda":"Event-driven serverless compute that runs code without managing servers.",
+      "Amazon S3":"Object storage for storing and retrieving data at scale.",
+      "Google Cloud Run":"Managed platform for deploying and scaling containerized applications."
+    };
+    const grid=document.getElementById("serviceGrid"),panel=document.getElementById("jsonPanel");
+    const output=document.getElementById("jsonOutput"),toggle=document.getElementById("toggleJson");
+    function safe(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function render(items){
+      document.getElementById("count").textContent=items.length;
+      grid.innerHTML=items.map(s=>`<article class="service"><div class="top"><h3>${safe(s.serviceName)}</h3><span class="badge">${safe(s.category)}</span></div><p>${descriptions[s.serviceName]||"Cloud service available in the enterprise catalog."}</p><div class="meta"><div><small>Service ID</small><strong>${safe(s.serviceId)}</strong></div><div><small>Pricing model</small><strong>${safe(s.pricingModel)}</strong></div></div></article>`).join("");
+    }
+    async function load(){
+      grid.setAttribute("aria-busy","true");
+      try{
+        const response=await fetch("/api/services");
+        if(!response.ok) throw new Error("API returned HTTP "+response.status);
+        const data=await response.json();
+        render(data);output.textContent=JSON.stringify(data,null,2);
+      }catch(error){
+        grid.innerHTML=`<p class="error">Unable to load the service catalog. ${safe(error.message)}. Please refresh the page.</p>`;
+        output.textContent="Unable to retrieve JSON: "+error.message;
+      }finally{grid.setAttribute("aria-busy","false");}
+    }
+    toggle.addEventListener("click",()=>{
+      const opening=panel.classList.contains("hidden");
+      panel.classList.toggle("hidden",!opening);
+      toggle.textContent=opening?"Hide JSON":"View JSON";
+      toggle.setAttribute("aria-expanded",String(opening));
+    });
+    document.getElementById("refreshBtn").addEventListener("click",load);
+    load();
+  </script>
+</body>
+</html>
